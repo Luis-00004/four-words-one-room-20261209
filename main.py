@@ -16,9 +16,15 @@ LINE = 'Wrong door \u2014 the whole board turned as I announced: "Right, who els
 
 def main() -> None:
     assert 1 <= len(LINE) <= 140, f"line is {len(LINE)} chars, must be 1-140"
+    # Per-part validation: context sentence and quoted line checked separately.
+    context, quoted = LINE.split(': "', 1)
+    assert context, "context sentence before ': \"' is empty"
+    assert quoted, "quoted line after ': \"' is empty"
+    assert 1 <= len(context) <= 140, f"context is {len(context)} chars, must be 1-140"
+    assert 1 <= len(quoted) <= 140, f"quoted line is {len(quoted)} chars, must be 1-140"
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+    with open("/output/entry.txt", "wb") as f:
+        f.write(LINE.encode("utf-8"))
 
 
 if __name__ == "__main__":
